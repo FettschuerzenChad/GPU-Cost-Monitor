@@ -7,7 +7,7 @@ electricity cost of GPU usage of a single or multiple machines.
 ## Screenshots
 
 ### Main Window
-![GPU Cost Monitor Main Window](screenshots/main_interface.png)
+![GPU Cost Monitor Main Window](screenshots/main_interface_2.png)
 
 ### Settings
 ![GPU Cost Monitor Statistics](screenshots/settings_interface.png?v=3)
