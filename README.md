@@ -262,8 +262,3 @@ default `"password"`). A client is only accepted if the password it sends
 matches the server's password. Fleet data is persisted with the client's IP
 in the `ip_address` column of the CSV files, and can be queried per client
 via the REST API `client` parameter.
-
-
-## Contact
-
-fettschuerzen.chad@pm.me
