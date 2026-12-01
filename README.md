@@ -20,7 +20,7 @@ electricity cost of GPU usage of a single or multiple machines.
 - Vendor driver DLLs are **optional runtime dependencies** loaded dynamically.
   Missing DLLs or GPUs never prevent startup; unavailable telemetry is shown
   as `N/A`.
-- Custom-chrome UI: near-black background, neon-green monospaced text,
+- Custom-chrome UI: near-black background, blue monospaced text,
   draggable (fixed-size) window, live 1-second chart with 5-minute rolling
   history, and a stats panel (VRAM, power, live costs, period costs).
 - Energy and costs are computed from measured power and elapsed time
