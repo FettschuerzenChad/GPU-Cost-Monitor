@@ -39,12 +39,13 @@ electricity cost of GPU usage of a single or multiple machines.
 ## User interface
 
 - **Right-click** opens the menu:
+  - **Show Graph** — expands main window to show power draw and VRAM utilisation.
   - **Settings...** — electricity rate, currency, REST API enable/port/
     password, fleet monitoring (server/client), launch at startup,
-    always on top, show graph, reset cost records
+    always on top, reset cost records, theme switch.
   - **Export to Excel** — writes `data\gpu_cost_export.xlsx` (a real XLSX;
-    falls back to CSV if XLSX writing fails)
-  - **About** — shows version, copyright, and donation info
+    falls back to CSV if XLSX writing fails).
+  - **About** — shows version, copyright, and donation info.
   - **Exit**
   - **—** minimizes, **✕** hides.
   - App lives in system tray.
