@@ -39,7 +39,7 @@ electricity cost of GPU usage of a single or multiple machines.
 ## User interface
 
 - **Right-click** opens the menu:
-  - **Show Graph** — expands main window to show power draw and VRAM utilisation.
+  - **Show Graph** — expands main window to show power draw and VRAM utilisation graph.
   - **Settings...** — electricity rate, currency, REST API enable/port/
     password, fleet monitoring (server/client), launch at startup,
     always on top, reset cost records, theme switch.
