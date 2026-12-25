@@ -1,58 +1,106 @@
 # GPU Cost Monitor
 
-A native Windows x64 desktop application (C++17, Win32 API) that monitors
-GPU utilization, VRAM, and power draw in real time and tracks the
-electricity cost of GPU usage of a single or multiple machines.
+![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?logo=windows&logoColor=white)
+![Language](https://img.shields.io/badge/Language-C%2B%2B17-00599C?logo=cplusplus&logoColor=white)
+![UI](https://img.shields.io/badge/UI-Win32%20API-0078D6)
+![Freeware](https://img.shields.io/badge/Price-Freeware-2EA44F)
+
+![NVIDIA](https://img.shields.io/badge/NVIDIA-NVML-76B900?logo=nvidia&logoColor=white)
+![AMD](https://img.shields.io/badge/AMD-ADLX-ED1C24?logo=amd&logoColor=white)
+![REST API](https://img.shields.io/badge/REST%20API-Supported-009688)
+![Fleet monitoring](https://img.shields.io/badge/Fleet%20Monitoring-Supported-007ACC)
+
+**Real-time GPU monitoring. Historical energy tracking. Transparent electricity costs.**
+
+GPU Cost Monitor is a native Windows x64 desktop application written in C++17 using the Win32 API. It monitors GPU utilisation, VRAM usage and power draw in real time, tracks GPU energy consumption, and estimates electricity costs for a single computer or a fleet of connected machines.
+
+Designed for gaming, AI workloads, rendering and other GPU-intensive applications, it combines a compact terminal-inspired interface with persistent statistics, annual cost forecasts and optional programmatic access through a local REST API.
 
 ## Screenshots
 
-### Main Window
-![GPU Cost Monitor Main Window](screenshots/main_interface_2.png)
+### Main window
+
+![GPU Cost Monitor main window](screenshots/main_interface_2.png)
 
 ### Settings
-![GPU Cost Monitor Statistics](screenshots/settings_interface.png?v=3)
 
+![GPU Cost Monitor settings dialog](screenshots/settings_interface.png?v=3)
 
 ## Features
 
-- **NVIDIA** support via NVML (`nvml.dll`)
-- **AMD** support via ADLX (`atio6axx.dll` / `amdxx.dll` / `adlx.dll`)
-- Vendor driver DLLs are **optional runtime dependencies** loaded dynamically.
-  Missing DLLs or GPUs never prevent startup; unavailable telemetry is shown
-  as `N/A`.
-- Custom-chrome UI: near-black background, blue monospaced text,
-  draggable (fixed-size) window, live 1-second chart with 5-minute rolling
-  history, and a stats panel (VRAM, power, live costs, period costs).
-- Energy and costs are computed from measured power and elapsed time
-  (trapezoidal integration). Downtime (no power reading) is never counted.
-- Historical costs are stamped with the electricity rate in effect when the
-  energy was consumed.
-- Live projections: cost per hour/year from current power, plus annual
-  projections based on the last 24h / 7d / 30d of history.
-- Optional local REST API (127.0.0.1 only) with optional password auth.
-- Optional **fleet monitoring**: a "server" machine aggregates per-second
-  GPU stats streamed from one or more "client" machines.
-- Dependency-free Excel export (real XLSX; falls back to CSV).
-- Optional: launch at startup (registry Run key), always-on-top window,
-  graph on/off.
+### GPU monitoring
+
+- **NVIDIA support** via NVML (`nvml.dll`).
+- **AMD support** via ADLX (`atio6axx.dll` / `amdxx.dll` / `adlx.dll`).
+- Real-time GPU utilisation, VRAM usage and power draw.
+- Single-GPU, multi-GPU and multi-machine monitoring.
+- Vendor driver DLLs are optional runtime dependencies loaded dynamically. Missing DLLs or GPUs do not prevent startup; unavailable telemetry is displayed as `N/A`.
+
+### Energy and costs
+
+- Energy consumption and electricity costs are calculated from reported GPU power and elapsed time using trapezoidal integration. Downtime without power readings is not counted.
+- Historical costs retain the electricity rate in effect when the energy was consumed.
+- Consumption and cost totals for today, this week, this month, this year and all recorded history.
+- Live hourly and annual cost projections based on current power, plus annual forecasts based on the last 24 hours, 7 days and 30 days of history.
+- Configurable electricity rate and currency.
+
+> [!NOTE]
+> **What do the energy and cost figures cover?**
+>
+> GPU Cost Monitor estimates electricity consumption and costs from GPU power telemetry reported by NVIDIA NVML or AMD ADLX. It does not measure total PC consumption at the wall socket. CPU, motherboard, system memory, storage, system fans and power-supply conversion losses are not included as separate system-wide loads.
+>
+> For example, over two hours at $0.20/kWh:
+>
+> | Measurement | Average power | Energy | Cost |
+> |---|---:|---:|---:|
+> | Reported GPU power | 180 W | 0.36 kWh | $0.072 |
+> | Entire PC at the wall | 260 W | 0.52 kWh | $0.104 |
+>
+> These are illustrative readings, not benchmark results. GPU telemetry and wall-socket measurements answer different questions.
+>
+> To measure the total electricity cost of keeping a PC available for jobs or gaming sessions, use a plug-in energy meter and include waiting and idle periods as well as active workloads. If the PC would have been running anyway, measure its usual consumption over a comparable period and subtract that baseline to estimate the additional energy and cost attributable to the workload.
+
+### Desktop interface
+
+- Compact, fixed-size window with custom chrome, rounded corners and a monospaced terminal aesthetic.
+- Two selectable colour themes: **Electric Blue** (default) and **Neon Green**.
+- Three statistics tabs: Utilisation, Consumption and Annual Forecast.
+- Optional live power and VRAM utilisation chart, updated every second with a five-minute rolling history.
+- System tray integration, optional always-on-top mode and automatic launch at Windows login.
+
+### Connectivity and export
+
+- Optional local REST API, bound exclusively to `127.0.0.1`, with optional password authentication.
+- Optional fleet monitoring: aggregate GPU statistics from multiple connected computers in one server instance.
+- Dependency-free Excel export to a genuine XLSX file, with CSV fallback if XLSX writing fails.
 
 ## User interface
 
-- **Right-click** opens the menu:
-  - **Show Graph** — expands main window to show power draw and VRAM utilisation graph.
-  - **Settings...** — electricity rate, currency, REST API enable/port/
-    password, fleet monitoring (server/client), launch at startup,
-    always on top, reset cost records, theme switch.
-  - **Export to Excel** — writes `data\gpu_cost_export.xlsx` (a real XLSX;
-    falls back to CSV if XLSX writing fails).
-  - **About** — shows version, copyright, and donation info.
-  - **Exit**
-  - **—** minimizes, **✕** hides.
-  - App lives in system tray.
+The main window is divided into three tabs:
+
+| Tab | Information |
+|---|---|
+| **Utilisation** | GPU count, GPU utilisation, VRAM usage, power draw and average electricity rate |
+| **Consumption** | Energy and cost totals for today, this week, this month, this year and all recorded history |
+| **Annual Forecast** | Annual energy and cost projections based on the last 24 hours, 7 days and 30 days |
+
+Right-click the main window to open the context menu:
+
+| Menu item | Description |
+|---|---|
+| **Show Graph** | Expand the window to display the live power draw and VRAM utilisation graph. |
+| **Settings...** | Configure electricity rate, currency, colour theme, REST API, fleet monitoring, startup behaviour and always-on-top mode, or reset cost records. |
+| **Export to Excel** | Write `data\gpu_cost_export.xlsx` (CSV fallback if XLSX writing fails). |
+| **About** | Display version, copyright and donation information. |
+| **Exit** | Exit the application. |
+
+The **—** button minimises the window; **✕** hides it. GPU Cost Monitor also resides in the Windows system tray.
 
 ## Configuration
 
-`config.json` (created on first settings save):
+The application creates `config.json` when settings are saved for the first time.
+
+Example configuration:
 
 ```json
 {
@@ -72,48 +120,55 @@ electricity cost of GPU usage of a single or multiple machines.
 }
 ```
 
-| Field | Meaning |
+| Field | Description |
 |---|---|
-| `electricity_rate` | cost per kWh (3 decimal places) |
-| `currency` | currency code shown in the UI and API |
-| `api_enabled` | start the REST API on launch |
-| `api_port` | REST API port (default 18744) |
-| `api_password` | REST API password (`""` = no authentication) |
-| `cloud_enabled` | enable fleet monitoring (server or client mode) |
-| `net_mode` | `"server"` or `"client"` |
-| `net_ip` | server: clients connect here; client: server address |
-| `net_port` | fleet monitoring port (default 18743) |
-| `cloud_password` | shared secret for fleet monitoring (default `"password"`) |
-| `launch_at_startup` | register in the Windows Run key |
-| `always_on_top` | keep the main window above all other windows |
-| `show_graph` | show the live graph (off by default → stats only) |
+| `electricity_rate` | Electricity cost per kWh (three decimal places). |
+| `currency` | Currency identifier shown in the UI and API. |
+| `api_enabled` | Start the REST API on launch. |
+| `api_port` | REST API port (default: `18744`). |
+| `api_password` | REST API password (`""` disables authentication). |
+| `cloud_enabled` | Enable fleet monitoring in server or client mode. |
+| `net_mode` | `"server"` or `"client"`. |
+| `net_ip` | Server address to connect to in client mode. |
+| `net_port` | Fleet monitoring port (default: `18743`). |
+| `cloud_password` | Shared secret for fleet monitoring (default: `"password"`). |
+| `launch_at_startup` | Register the application in the Windows Run key. |
+| `always_on_top` | Keep the main window above other windows. |
+| `show_graph` | Display the live graph (disabled by default). |
+
+The colour theme can be selected in Settings.
 
 ## REST API
 
-Enable in Settings (or set `api_enabled: true` in `config.json`). Binds to
-`127.0.0.1` only (loopback; not reachable from other machines). Connections
-are handled sequentially; all responses are JSON with
-`Content-Type: application/json`.
+Enable the REST API in Settings or set `"api_enabled": true` in `config.json`.
+
+- **Default base URL:** `http://127.0.0.1:18744`
+- **Binding:** Loopback only (`127.0.0.1`); not directly reachable from other machines.
+- **Response format:** JSON (`Content-Type: application/json`).
+- **Connection handling:** Sequential.
 
 ### Authentication
 
-Every request may carry a `password` parameter:
+When a password is configured under Settings → **API password**, requests must provide the matching password:
 
-- **GET** requests: query parameter `?password=<password>`
-- **POST** requests: JSON body field `"password": "<password>"`
+- **GET:** query parameter `?password=<password>`.
+- **POST:** JSON body field `"password": "<password>"`.
 
-When a password is configured (Settings → "API password"), requests with a
-missing or mismatching password are rejected with **401**. When no password
-is configured, requests are accepted without authentication. Password
-changes in Settings apply live (read per request).
+Requests with a missing or incorrect password receive HTTP `401`. If no password is configured, requests are accepted without authentication. Password changes apply live and are evaluated per request.
 
-### Endpoints
+### Endpoint overview
 
-#### `GET /gcm_live_stats`
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/gcm_live_stats` | Retrieve current GPU telemetry, energy totals, costs and forecasts. |
+| `GET` | `/gcm_hourly_stats` | Retrieve historical hourly records, optionally filtered by client IP. |
+| `POST` | `/gcm_rate` | Update the electricity rate and optionally the currency. |
 
-Current live stats (JSON object).
+### `GET /gcm_live_stats`
 
-Response `200`:
+Returns current live statistics as a JSON object.
+
+**Response — HTTP 200**
 
 ```json
 {
@@ -147,28 +202,27 @@ Response `200`:
 }
 ```
 
-Field notes:
+**Field notes:**
 
-- `utilization` / `vram_*` / `power_w` / `power_limit_w` are `null` when
-  the telemetry is unavailable.
-- `cost_*` / `energy_*` = persisted history + current live minute.
-- `energy_fcst_base_*` / `cost_fcst_base_*` = annual projections based on
-  the last 24h / 7d / 30d of history.
+- `utilization`, `vram_*`, `power_w` and `power_limit_w` are `null` when the corresponding telemetry is unavailable.
+- `cost_*` and `energy_*` period totals include persisted history and the current live minute.
+- `energy_fcst_base_*` and `cost_fcst_base_*` contain annual projections based on the last 24 hours, 7 days or 30 days of history.
+- Power is expressed in watts, VRAM in bytes, energy in kWh and costs in the configured currency.
 
-#### `GET /gcm_hourly_stats`
+### `GET /gcm_hourly_stats`
 
-Hourly records with `start_unix <= timestamp < end_unix`.
+Returns hourly records whose timestamps satisfy `start_unix <= timestamp < end_unix`.
 
-Query parameters:
+**Query parameters**
 
-| Parameter | Required | Meaning |
+| Parameter | Required | Description |
 |---|---|---|
-| `start_unix` | yes | window start, unix seconds |
-| `end_unix` | no | window end, unix seconds; defaults to "now" when omitted or 0 |
-| `client` | no | source-IP filter, e.g. `192.168.1.50`. When omitted, records of all source IPs are aggregated per timestamp and `client` is `"aggregated"` |
-| `password` | no | see Authentication |
+| `start_unix` | Yes | Start of the requested interval, in Unix seconds. |
+| `end_unix` | No | End of the interval, in Unix seconds. Defaults to the current time when omitted or set to `0`. |
+| `client` | No | Filter by source IP, e.g. `192.168.1.50`. If omitted, records from all source IPs are aggregated per timestamp and `client` is returned as `"aggregated"`. |
+| `password` | No | See [Authentication](#authentication). Required if authentication is configured. |
 
-Response `200`:
+**Response — HTTP 200**
 
 ```json
 {
@@ -187,79 +241,136 @@ Response `200`:
 }
 ```
 
-#### `POST /gcm_rate`
+### `POST /gcm_rate`
 
-Update the electricity rate (and optionally the currency). The new rate is
-applied to all live accumulators and persisted to `config.json`.
+Updates the electricity rate and, optionally, the currency. The new rate is applied to all live accumulators and persisted to `config.json`.
 
-Request body (JSON):
+**Request body**
 
 ```json
-{ "rate": 0.15, "currency": "EUR", "password": "<password>" }
+{
+  "rate": 0.15,
+  "currency": "EUR",
+  "password": "<password>"
+}
 ```
 
-- `rate` (required) — non-negative number, cost per kWh
-- `currency` (optional) — currency code; omitted/empty keeps the current one
-- `password` (optional) — see Authentication
+| Field | Required | Description |
+|---|---|---|
+| `rate` | Yes | Non-negative electricity cost per kWh. |
+| `currency` | No | Currency identifier. An omitted or empty value preserves the current currency. |
+| `password` | No | Required if authentication is configured. |
 
-Response `200`:
+**Response — HTTP 200**
 
 ```json
 { "ok": true, "rate": 0.150000 }
 ```
 
-Errors:
+**Endpoint-specific errors — HTTP 400**
 
-- `400` `{"error":"missing or invalid 'rate'"}`
-- `400` `{"error":"rate update failed"}`
+```json
+{"error":"missing or invalid 'rate'"}
+```
 
-#### Error responses (all endpoints)
+```json
+{"error":"rate update failed"}
+```
 
-| Status | Body |
-|---|---|
-| `400` | `{"error":"..."}` — bad request (e.g. invalid rate) |
-| `401` | `{"error":"invalid or missing password"}` |
-| `404` | `{"error":"not found"}` — unknown path or method |
+### Error responses
+
+| HTTP status | Response body | Description |
+|---|---|---|
+| `400` | `{"error":"..."}` | Invalid request, e.g. an invalid rate. |
+| `401` | `{"error":"invalid or missing password"}` | Authentication failed. |
+| `404` | `{"error":"not found"}` | Unknown endpoint or unsupported method. |
 
 ### Examples
 
+The following examples use `curl.exe` from Windows Command Prompt (`cmd.exe`).
+
+**Retrieve live statistics:**
+
 ```bat
-curl "http://127.0.0.1:18744/gcm_live_stats"
-curl "http://127.0.0.1:18744/gcm_hourly_stats?start_unix=0&end_unix=9999999999"
-curl "http://127.0.0.1:18744/gcm_hourly_stats?start_unix=0&end_unix=9999999999&client=192.168.1.50"
-curl -X POST http://127.0.0.1:18744/gcm_rate -d "{\"rate\":0.15,\"currency\":\"EUR\"}"
+curl.exe "http://127.0.0.1:18744/gcm_live_stats"
 ```
 
-With a password:
+**Retrieve hourly statistics:**
 
 ```bat
-curl "http://127.0.0.1:18744/gcm_live_stats?password=secret"
-curl -X POST http://127.0.0.1:18744/gcm_rate -d "{\"rate\":0.15,\"password\":\"secret\"}"
+curl.exe "http://127.0.0.1:18744/gcm_hourly_stats?start_unix=0&end_unix=9999999999"
+```
+
+**Filter hourly statistics by client:**
+
+```bat
+curl.exe "http://127.0.0.1:18744/gcm_hourly_stats?start_unix=0&end_unix=9999999999&client=192.168.1.50"
+```
+
+**Update the electricity rate and currency:**
+
+```bat
+curl.exe -X POST "http://127.0.0.1:18744/gcm_rate" -H "Content-Type: application/json" -d "{\"rate\":0.15,\"currency\":\"EUR\"}"
+```
+
+**Requests with password authentication:**
+
+```bat
+curl.exe "http://127.0.0.1:18744/gcm_live_stats?password=secret"
+curl.exe -X POST "http://127.0.0.1:18744/gcm_rate" -H "Content-Type: application/json" -d "{\"rate\":0.15,\"password\":\"secret\"}"
 ```
 
 ## Fleet monitoring
 
-Enable in Settings ("Enable fleet monitoring"). A small line-based TCP
-protocol lets a "client" machine stream its GPU stats to a "server" machine
-once per second. The server aggregates the data from all connected clients
-(summing power / energy / GPU counts) so it can display and persist
-cumulative values across the whole fleet.
+Fleet monitoring allows multiple machines to stream their GPU statistics to a central GPU Cost Monitor server. It is useful for tracking GPU-related consumption across AI workstations, rendering machines or other multi-computer setups.
 
-- **Server mode**: listens on `0.0.0.0:<net_port>` (default 18743).
-- **Client mode**: connects to `<net_ip>:<net_port>`, reconnects
-  automatically if the connection drops.
+Enable **Enable fleet monitoring** in Settings and select the appropriate mode.
 
-Protocol (line-based, `\n`-terminated, ASCII):
+| Mode | Behaviour |
+|---|---|
+| **Server** | Listens on `0.0.0.0:<net_port>` (default port `18743`) and aggregates statistics from connected clients. |
+| **Client** | Connects to `<net_ip>:<net_port>`, streams GPU statistics once per second and automatically reconnects if the connection drops. |
 
+The server aggregates power, energy and GPU counts across connected clients, displaying and persisting cumulative fleet statistics.
+
+### Example setup
+
+1. Enable fleet monitoring on the central machine and select **Server** mode.
+2. Configure the fleet port and a shared password.
+3. Enable fleet monitoring on each additional machine and select **Client** mode.
+4. Enter the server's IP address, port and matching password on each client.
+5. Allow the configured TCP port through the server's firewall if necessary, restricting access to the intended trusted network.
+
+### Network protocol
+
+Fleet communication uses a lightweight, line-based ASCII TCP protocol. Each message is terminated by `\n`.
+
+```text
+Client -> Server: AUTH <password>\n
+Server -> Client: OK\n
+                  or ERR\n
+Client -> Server: DATA <gpu_count> <gpu_usage> <vram_used> <vram_total> <power_w>\n
 ```
-client -> server : "AUTH <password>\n"
-server -> client : "OK\n"   (password matched)  or  "ERR\n"
-client -> server : "DATA <gpu_count> <gpu_usage> <vram_used> <vram_total> <power_w>\n"
-                   (sent once per second while connected)
+
+The `DATA` message is sent once per second while connected.
+
+The client is accepted only when its shared secret matches the server's `cloud_password` configuration value. Client data is persisted with the source IP in the `ip_address` column of the CSV files. Historical records can be queried by client through the REST API's `client` parameter.
+
+> [!IMPORTANT]
+> The described fleet protocol uses a plaintext shared secret over TCP, not encrypted transport. Change the default fleet password before use, restrict access to trusted networks, and do not expose the fleet port directly to the public internet.
+
+## Data export
+
+Select **Export to Excel** from the right-click menu to export statistics to:
+
+```text
+data\gpu_cost_export.xlsx
 ```
 
-The password is the shared secret from the config (`cloud_password`,
-default `"password"`). A client is only accepted if the password it sends
-matches the server's password. Fleet data is persisted with the client's IP
-in the `ip_address` column of the CSV files, and can be queried per client
-via the REST API `client` parameter.
+The application generates a genuine XLSX workbook without requiring Microsoft Excel or an external spreadsheet library. If XLSX writing fails, it falls back to CSV.
+
+## Feedback and issues
+
+Bug reports, feature requests and constructive feedback are welcome through the repository's **Issues** tab.
+
+When reporting a problem, please include the application version, Windows version, GPU model, driver version and steps to reproduce the issue, where applicable.
